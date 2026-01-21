@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // AI Proxy usage records - only readable by the owner
+    match /ai_proxy_usage/{document} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow write: if false; // Only functions can write
+    }
+
+    // AI Proxy user stats - only readable by the owner
+    match /ai_proxy_users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false; // Only functions can write
+    }
+
+    // AI Proxy rate limits - only readable by the owner
+    match /ai_proxy_rate_limits/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false; // Only functions can write
+    }
+  }
+}

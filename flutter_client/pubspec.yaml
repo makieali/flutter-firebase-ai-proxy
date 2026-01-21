@@ -1,0 +1,21 @@
+name: flutter_ai_proxy
+description: A Flutter client SDK for the Firebase AI Proxy. Securely call OpenAI, Anthropic, and Google AI APIs through Firebase Functions.
+version: 1.0.0
+homepage: https://github.com/YOUR_USERNAME/flutter-firebase-ai-proxy
+repository: https://github.com/YOUR_USERNAME/flutter-firebase-ai-proxy
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cloud_functions: ^4.6.0
+  firebase_core: ^2.24.0
+  firebase_auth: ^4.16.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
